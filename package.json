@@ -11,7 +11,14 @@
   "scripts": {
     "clean": "rimraf dist",
     "format": "biome format --write src/*",
-    "lint": "biome lint --write --unsafe src/*"
+    "lint": "biome lint --write --unsafe src/*",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "test:cov": "jest --coverage",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "test:e2e": "jest --config ../src/test/jest-e2e.json"
   },
   "packageManager": "pnpm@10.12.4",
   "engines": {
@@ -23,5 +30,14 @@
     "lint-staged": "16.2.7",
     "sort-package-json": "3.4.0",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.1.9",
+    "@nestjs/core": "11.1.9",
+    "@nestjs/platform-express": "11.1.9",
+    "fp-ts": "2.16.11",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zed": "0.1.0"
   }
 }
