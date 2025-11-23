@@ -1,4 +1,6 @@
-import { z } from 'zod';
+import { type Either, left, right } from 'fp-ts/lib/Either.js';
+import { z, ZodError } from 'zod';
+import { createEstateError, type EstateError } from './EstateError.js';
 
 const EstatePrefectureCodeSchema = z.number().int().positive();
 const EstateYearSchema = z.number().int().min(2015).max(2018);
@@ -22,23 +24,63 @@ const EstateSchema = z.object({
   })
 });
 
-export type EstateYear = z.infer<typeof EstateYearSchema>;
+export type EstatePrefectureCode = z.infer<typeof EstatePrefectureCodeSchema>;
 export type EstateType = z.infer<typeof EstateTypeSchema>;
+export type EstateYear = z.infer<typeof EstateYearSchema>;
 export type Estate = Readonly<z.infer<typeof EstateSchema>>;
 
 export const Estate = {
   SCHEMA: EstateSchema,
 
   PrefectureCode: {
-    SCHEMA: EstatePrefectureCodeSchema
+    SCHEMA: EstatePrefectureCodeSchema,
+
+    parse(value: unknown): Either<EstateError, EstatePrefectureCode> {
+      try {
+        return right(EstatePrefectureCodeSchema.parse(value));
+      }
+      catch (e: unknown) {
+        if (e instanceof ZodError) {
+          return left(createEstateError('VALIDATION_ERROR', e.message));
+        }
+
+        throw e;
+      }
+    }
   },
 
   Type: {
-    SCHEMA: EstateTypeSchema
+    SCHEMA: EstateTypeSchema,
+
+    parse(value: unknown): Either<EstateError, EstateType> {
+      try {
+        return right(EstateTypeSchema.parse(value));
+      }
+      catch (e: unknown) {
+        if (e instanceof ZodError) {
+          return left(createEstateError('VALIDATION_ERROR', e.message));
+        }
+
+        throw e;
+      }
+    }
   },
 
   Year: {
-    SCHEMA: EstateYearSchema
+    SCHEMA: EstateYearSchema,
+
+    parse(value: unknown): Either<EstateError, EstateYear> {
+      try {
+        return right(EstateYearSchema.parse(value));
+      }
+      catch (e: unknown) {
+        if (e instanceof ZodError) {
+          return left(createEstateError('VALIDATION_ERROR', e.message));
+        }
+
+        throw e;
+      }
+    }
   },
 
   matches(estate: Estate, prefectureCode: number, type: EstateType, year: EstateYear): boolean {
