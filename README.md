@@ -4,7 +4,7 @@
 
 ```shell
 > node -v
-v22.17.0
+v23.6.0
 ```
 
 ```shell
