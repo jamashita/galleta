@@ -1,0 +1,4 @@
+{
+  "src/**/*.{ts,tsx}": "pnpm format && pnpm lint",
+  "package.json": "sort-package-json"
+}

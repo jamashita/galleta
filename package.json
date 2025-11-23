@@ -1,0 +1,27 @@
+{
+  "name": "@jamashita/galleta",
+  "version": "0.1.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:jamashita/galleta.git"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf dist",
+    "format": "biome format --write src/*",
+    "lint": "biome lint --write --unsafe src/*"
+  },
+  "packageManager": "pnpm@10.12.4",
+  "engines": {
+    "node": ">=22.x"
+  },
+  "engineStrict": true,
+  "devDependencies": {
+    "@biomejs/biome": "2.3.7",
+    "lint-staged": "16.2.7",
+    "sort-package-json": "3.4.0",
+    "typescript": "5.9.3"
+  }
+}
