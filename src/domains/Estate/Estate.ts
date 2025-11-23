@@ -29,6 +29,18 @@ export type Estate = Readonly<z.infer<typeof EstateSchema>>;
 export const Estate = {
   SCHEMA: EstateSchema,
 
+  PrefectureCode: {
+    SCHEMA: EstatePrefectureCodeSchema
+  },
+
+  Type: {
+    SCHEMA: EstateTypeSchema
+  },
+
+  Year: {
+    SCHEMA: EstateYearSchema
+  },
+
   matches(estate: Estate, prefectureCode: number, type: EstateType, year: EstateYear): boolean {
     if (estate.year === year && estate.prefectureCode === prefectureCode && estate.type === type) {
       if (estate.data.result.prefectureCode === `${prefectureCode}` && estate.data.result.type === `${type}`) {
