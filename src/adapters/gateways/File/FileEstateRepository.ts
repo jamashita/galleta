@@ -1,3 +1,4 @@
+import { Inject, Injectable } from '@nestjs/common';
 import { type Either, sequenceArray } from 'fp-ts/lib/Either.js';
 import { pipe } from 'fp-ts/lib/function.js';
 import { flatMap, fromEither, left, map, mapError } from 'fp-ts/lib/TaskEither.js';
@@ -8,10 +9,11 @@ import { createGatewayError, type GatewayError } from '../../../lib/GatewayError
 
 const PATH = 'json/estate_transactions.json';
 
+@Injectable()
 export class FileEstateRepository implements IEstateRepository {
   private readonly file: IFile;
 
-  public constructor(file: IFile) {
+  public constructor(@Inject('IFile') file: IFile) {
     this.file = file;
   }
 

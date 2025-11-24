@@ -1,10 +1,13 @@
 import { Module } from '@nestjs/common';
+import { FileModule } from './adapters/gateways/File/file.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 
 @Module({
-  imports: [],
+  imports: [FileModule],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService]
 })
-export class AppModule {}
+export class AppModule {
+  // NOOP
+}
