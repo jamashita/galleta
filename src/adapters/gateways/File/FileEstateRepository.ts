@@ -1,10 +1,10 @@
 import { type Either, sequenceArray } from 'fp-ts/lib/Either.js';
 import { pipe } from 'fp-ts/lib/function.js';
 import { flatMap, fromEither, left, map, mapError } from 'fp-ts/lib/TaskEither.js';
-import { Estate, type EstateSearchCondition } from '../../domains/Estate/Estate.js';
-import type { IEstateRepository } from '../../domains/Estate/IEstateRepository.js';
-import type { IFile } from '../../infra/File/IFile.js';
-import { createGatewayError, type GatewayError } from '../../lib/GatewayError.js';
+import { Estate, type EstateSearchCondition } from '../../../domains/Estate/Estate.js';
+import type { IEstateRepository } from '../../../domains/Estate/IEstateRepository.js';
+import type { IFile } from '../../../infra/File/IFile.js';
+import { createGatewayError, type GatewayError } from '../../../lib/GatewayError.js';
 
 const PATH = 'json/estate_transactions.json';
 
