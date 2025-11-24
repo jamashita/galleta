@@ -22,7 +22,13 @@ describe('Estate', () => {
         }
       } satisfies Estate;
 
-      expect(Estate.matches(estate, 11, 2, 2015)).toBe(true);
+      expect(
+        Estate.matches(estate, {
+          prefectureCode: 11,
+          type: 2,
+          year: 2015
+        })
+      ).toBe(true);
     });
 
     it('should return false for non-matching year', () => {
@@ -45,7 +51,13 @@ describe('Estate', () => {
         }
       } satisfies Estate;
 
-      expect(Estate.matches(estate, 11, 2, 2020)).toBe(false);
+      expect(
+        Estate.matches(estate, {
+          prefectureCode: 11,
+          type: 2,
+          year: 2020
+        })
+      ).toBe(false);
     });
 
     it('should return false for non-matching prefecture code', () => {
@@ -68,7 +80,13 @@ describe('Estate', () => {
         }
       } satisfies Estate;
 
-      expect(Estate.matches(estate, 12, 2, 2015)).toBe(false);
+      expect(
+        Estate.matches(estate, {
+          prefectureCode: 12,
+          type: 2,
+          year: 2015
+        })
+      ).toBe(false);
     });
 
     it('should return false for non-matching type', () => {
@@ -91,7 +109,13 @@ describe('Estate', () => {
         }
       } satisfies Estate;
 
-      expect(Estate.matches(estate, 11, 1, 2015)).toBe(false);
+      expect(
+        Estate.matches(estate, {
+          prefectureCode: 11,
+          type: 1,
+          year: 2015
+        })
+      ).toBe(false);
     });
   });
 });

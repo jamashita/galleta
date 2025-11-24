@@ -28,6 +28,11 @@ export type EstatePrefectureCode = z.infer<typeof EstatePrefectureCodeSchema>;
 export type EstateType = z.infer<typeof EstateTypeSchema>;
 export type EstateYear = z.infer<typeof EstateYearSchema>;
 export type Estate = Readonly<z.infer<typeof EstateSchema>>;
+export type EstateSearchCondition = Readonly<{
+  prefectureCode?: EstatePrefectureCode;
+  type?: EstateType;
+  year?: EstateYear;
+}>;
 
 export const Estate = {
   SCHEMA: EstateSchema,
@@ -83,15 +88,44 @@ export const Estate = {
     }
   },
 
-  matches(estate: Estate, prefectureCode: number, type: EstateType, year: EstateYear): boolean {
-    if (estate.year === year && estate.prefectureCode === prefectureCode && estate.type === type) {
-      if (estate.data.result.prefectureCode === `${prefectureCode}` && estate.data.result.type === `${type}`) {
-        return estate.data.result.years.some(({ year: y }) => {
-          return y === year;
-        });
+  matches(estate: Estate, cond: EstateSearchCondition): boolean {
+    if (typeof cond.prefectureCode !== 'undefined') {
+      if (estate.prefectureCode !== cond.prefectureCode || estate.data.result.prefectureCode !== `${cond.prefectureCode}`) {
+        return false;
+      }
+    }
+    if (typeof cond.type !== 'undefined') {
+      if (estate.type !== cond.type || estate.data.result.type !== `${cond.type}`) {
+        return false;
+      }
+    }
+    if (typeof cond.year !== 'undefined') {
+      if (estate.year !== cond.year) {
+        return false;
+      }
+
+      const containsYear = estate.data.result.years.some(({ year }) => {
+        return year === cond.year;
+      });
+
+      if (!containsYear) {
+        return false;
       }
     }
 
-    return false;
+    return true;
+  },
+
+  parse(value: unknown): Either<EstateError, Estate> {
+    try {
+      return right(EstateSchema.parse(value));
+    }
+    catch (e: unknown) {
+      if (e instanceof ZodError) {
+        return left(createEstateError('VALIDATION_ERROR', e.message));
+      }
+
+      throw e;
+    }
   }
 } as const;
