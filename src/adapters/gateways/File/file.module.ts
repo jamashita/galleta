@@ -10,7 +10,7 @@ import { FileEstateRepository } from './FileEstateRepository.js';
     },
     FileEstateRepository
   ],
-  exports: [FileEstateRepository]
+  exports: ['IFile', FileEstateRepository]
 })
 export class FileModule {
   // NOOP

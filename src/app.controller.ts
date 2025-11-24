@@ -9,9 +9,9 @@ import {
 import { isRight } from 'fp-ts/lib/Either.js';
 import { pipe } from 'fp-ts/lib/function.js';
 import { apSW, Do, flatMap, fromEither } from 'fp-ts/lib/TaskEither.js';
-import type { AppService } from './app.service.js';
+import { AppService } from './app.service.js';
 import { Estate } from './domains/Estate/Estate.js';
-import type { FindValues } from './usecases/FindValues.js';
+import { FindValues } from './usecases/FindValues.js';
 
 @Controller()
 export class AppController {
